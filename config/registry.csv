@@ -1,0 +1,56 @@
+Hive,Action,Path,Name,Type,Value,Why
+SOFTWARE,set,Policies\Microsoft\Windows\WindowsAI,AllowRecallEnablement,REG_DWORD,0,Recall: not available
+SOFTWARE,set,Policies\Microsoft\Windows\WindowsAI,DisableAIDataAnalysis,REG_DWORD,1,Recall: no screen snapshots
+SOFTWARE,set,Policies\Microsoft\Windows\WindowsAI,DisableClickToDo,REG_DWORD,1,Click to Do off
+SOFTWARE,set,Policies\Microsoft\Windows\WindowsAI,DisableSettingsAgent,REG_DWORD,1,AI agent in Settings off
+USER,set,Software\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,REG_DWORD,1,Copilot off
+SOFTWARE,set,Policies\Microsoft\Windows\CloudContent,DisableCopilotPinScreen,REG_DWORD,1,No Copilot pin prompt
+SOFTWARE,set,Policies\Microsoft\Windows\GameDVR,AllowGameDVR,REG_DWORD,0,Game recording off
+USER,set,Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,REG_DWORD,0,Game capture off
+USER,set,System\GameConfigStore,GameDVR_Enabled,REG_DWORD,0,Avoids missing Game Bar popups
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,AllowTelemetry,REG_DWORD,1,Required diagnostic data only (the lowest Pro honors)
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,REG_DWORD,1,No feedback prompts
+SOFTWARE,set,Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,REG_DWORD,1,Advertising ID off
+USER,set,Software\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,REG_DWORD,1,No tailored ads or tips
+SOFTWARE,set,Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,REG_DWORD,1,No promoted apps
+SOFTWARE,set,Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,REG_DWORD,1,No Windows tips
+SOFTWARE,set,Policies\Microsoft\Windows\CloudContent,DisableGetStarted,REG_DWORD,1,No Get Started
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,REG_DWORD,0,No silent app installs
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,REG_DWORD,0,No silent app installs
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,REG_DWORD,0,No silent app installs
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SoftLandingEnabled,REG_DWORD,0,No tips
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,REG_DWORD,0,No Start suggestions
+USER,set,Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement,ScoobeSystemSettingEnabled,REG_DWORD,0,No finish-setting-up nag
+USER,set,Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,REG_DWORD,1,No web results in Start search
+SOFTWARE,set,Policies\Microsoft\Edge,HideFirstRunExperience,REG_DWORD,1,Edge: skip first-run screens
+SOFTWARE,set,Policies\Microsoft\Edge,StartupBoostEnabled,REG_DWORD,0,Edge: no preloading
+SOFTWARE,set,Policies\Microsoft\Edge,BackgroundModeEnabled,REG_DWORD,0,Edge: no running in background
+USER,delvalue,Software\Microsoft\Windows\CurrentVersion\Run,OneDriveSetup,,,OneDrive: do not install at first sign-in
+SOFTWARE,delkey,Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate,,,,Do not download Dev Home after setup
+SOFTWARE,delkey,Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate,,,,Do not download new Outlook after setup
+SOFTWARE,delkey,Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\TFLUpdate,,,,Do not download Teams after setup
+SOFTWARE,delkey,Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\CrossDeviceUpdate,,,,Do not download Cross Device after setup
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,LimitDiagnosticLogCollection,REG_DWORD,1,No extra diagnostic logs sent
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,LimitDumpCollection,REG_DWORD,1,No full crash dumps sent
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,DisableOneSettingsDownloads,REG_DWORD,1,No telemetry config downloads
+SOFTWARE,set,Policies\Microsoft\Windows\DataCollection,AllowDeviceNameInTelemetry,REG_DWORD,0,PC name never sent
+SOFTWARE,set,Policies\Microsoft\Windows\AppCompat,AITEnable,REG_DWORD,0,Application telemetry off
+SOFTWARE,set,Policies\Microsoft\Windows\AppCompat,DisableInventory,REG_DWORD,1,App inventory off
+SOFTWARE,set,Policies\Microsoft\Windows\AppCompat,DisableUAR,REG_DWORD,1,Steps Recorder off
+SOFTWARE,set,Policies\Microsoft\SQMClient\Windows,CEIPEnable,REG_DWORD,0,Customer Experience Improvement Program off
+SOFTWARE,set,Policies\Microsoft\Windows\Windows Error Reporting,Disabled,REG_DWORD,1,Error reporting off
+SOFTWARE,set,Policies\Microsoft\Windows\System,EnableActivityFeed,REG_DWORD,0,Activity history off
+SOFTWARE,set,Policies\Microsoft\Windows\System,PublishUserActivities,REG_DWORD,0,Activity history off
+SOFTWARE,set,Policies\Microsoft\Windows\System,UploadUserActivities,REG_DWORD,0,Activity history not uploaded
+USER,set,Software\Microsoft\Input\TIPC,Enabled,REG_DWORD,0,Typing data not sent
+USER,set,Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,REG_DWORD,1,Typing data not collected
+USER,set,Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,REG_DWORD,1,Handwriting data not collected
+USER,set,Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,REG_DWORD,0,Contacts not collected
+USER,set,Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,REG_DWORD,0,Typing personalization off
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,REG_DWORD,0,App launches not tracked
+USER,set,Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,REG_DWORD,0,No feedback requests
+SOFTWARE,set,Policies\Microsoft\Edge,DiagnosticData,REG_DWORD,0,Edge: diagnostic data off
+SOFTWARE,set,Policies\Microsoft\Edge,PersonalizationReportingEnabled,REG_DWORD,0,Edge: browsing history not used for ads
+SOFTWARE,set,Policies\Microsoft\Edge,UserFeedbackAllowed,REG_DWORD,0,Edge: no feedback prompts
+SYSTEM,set,Control\Session Manager\Environment,POWERSHELL_TELEMETRY_OPTOUT,REG_SZ,1,PowerShell 7 telemetry off
+SYSTEM,set,Control\Session Manager\Environment,DOTNET_CLI_TELEMETRY_OPTOUT,REG_SZ,1,.NET SDK telemetry off

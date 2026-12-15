@@ -1,0 +1,20 @@
+# Never commit Windows images: Microsoft's license doesn't allow sharing them.
+*.iso
+*.wim
+*.esd
+*.swm
+*.vhd
+*.vhdx
+*.avhdx
+
+# Made by the scripts
+/work/
+/out/
+/vm/
+/logs/
+
+# Your own files
+/iso/*
+!/iso/README.txt
+/drivers/*
+!/drivers/README.txt

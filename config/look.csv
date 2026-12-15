@@ -1,0 +1,26 @@
+Hive,Action,Path,Name,Type,Value,Why
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\Themes,InstallTheme,REG_EXPAND_SZ,%SystemRoot%\Resources\Themes\barepane.theme,New accounts start with the black theme
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\Themes,InstallThemeDark,REG_EXPAND_SZ,%SystemRoot%\Resources\Themes\barepane.theme,New accounts start with the black theme
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\Themes,InstallThemeLight,REG_EXPAND_SZ,%SystemRoot%\Resources\Themes\barepane.theme,New accounts start with the black theme
+SOFTWARE,set,Policies\Microsoft\Windows\Personalization,NoLockScreen,REG_DWORD,1,Go straight to sign-in
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImagePath,REG_SZ,C:\barepane\black.jpg,Black lock and sign-in screens
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImageUrl,REG_SZ,C:\barepane\black.jpg,Black lock and sign-in screens
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImageStatus,REG_DWORD,1,Black lock and sign-in screens
+SOFTWARE,set,Policies\Microsoft\Windows\Explorer,ConfigureStartPins,REG_DWORD,1,Start: no pinned apps
+SOFTWARE,set,Policies\Microsoft\Windows\Explorer,ConfigureStartPinsJSON,REG_EXPAND_SZ,"{""applyOnce"":true,""pinnedList"":[]}",Start: no pinned apps (you can still add your own)
+SOFTWARE,set,Policies\Microsoft\Windows\Explorer,HideRecommendedSection,REG_DWORD,1,Start: no recommendations
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\Explorer,LayoutXMLPath,REG_SZ,C:\barepane\config\taskbar.xml,Taskbar: only Explorer and PowerShell pinned
+SOFTWARE,set,Microsoft\Windows\CurrentVersion\ReserveManager,ShippedWithReserves,REG_DWORD,0,No reserved storage
+USER,set,Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,AppsUseLightTheme,REG_DWORD,0,Dark mode
+USER,set,Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,REG_DWORD,0,Dark mode
+USER,set,Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,REG_DWORD,0,Transparency off
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenEnabled,REG_DWORD,0,No Spotlight pictures
+USER,set,Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,REG_DWORD,0,No lock screen tips
+USER,set,Control Panel\Desktop\WindowMetrics,MinAnimate,REG_SZ,0,No minimize animation
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAnimations,REG_DWORD,0,Taskbar: no animations
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,REG_DWORD,0,Taskbar: icons on the left
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,REG_DWORD,0,Taskbar: no Task View button
+USER,set,Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,REG_DWORD,0,Taskbar: no search box
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_IrisRecommendations,REG_DWORD,0,Start: no tips or app suggestions
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,HideFileExt,REG_DWORD,0,Explorer: show file extensions
+USER,set,Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,LaunchTo,REG_DWORD,1,Explorer: open to This PC

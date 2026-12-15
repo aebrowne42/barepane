@@ -1,0 +1,26 @@
+; Solid black desktop, dark mode, default blue accent, no sounds.
+[Theme]
+DisplayName=barepane
+
+[Control Panel\Colors]
+Background=0 0 0
+
+[Control Panel\Desktop]
+Wallpaper=
+TileWallpaper=0
+WallpaperStyle=10
+
+[VisualStyles]
+Path=%ResourceDir%\Themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0XC40078D4
+SystemMode=Dark
+AppMode=Dark
+
+[Sounds]
+SchemeName=@%SystemRoot%\System32\mmres.dll,-801
+
+[MasterThemeSelector]
+MTSM=RJSPBS

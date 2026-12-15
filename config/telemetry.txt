@@ -1,0 +1,43 @@
+# Telemetry turned off by barepane. Put a # in front of a line to leave that item alone.
+#
+#   service <name> <start type to set> <Windows default>
+#   logger  <name> <Windows default>
+#   task    <full path>
+#
+# Undo everything here: Telemetry.ps1 -Undo
+
+# Connected User Experiences and Telemetry: the service that does the uploading
+service DiagTrack disabled auto
+# Software inventory. Manual, not disabled: Microsoft says other components use it.
+service InventorySvc manual auto
+
+logger Diagtrack-Listener 1
+
+# Compatibility telemetry
+task \Microsoft\Windows\Application Experience\AitAgent
+task \Microsoft\Windows\Application Experience\MareBackup
+task \Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser
+task \Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp
+task \Microsoft\Windows\Application Experience\ProgramDataUpdater
+
+# Customer Experience Improvement Program
+task \Microsoft\Windows\Customer Experience Improvement Program\Consolidator
+task \Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask
+task \Microsoft\Windows\Customer Experience Improvement Program\UsbCeip
+task \Microsoft\Windows\Autochk\Proxy
+task \Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector
+# The Secure-Boot-Update task next to this one must stay enabled.
+task \Microsoft\Windows\PI\Sqm-Tasks
+
+# Feedback, hardware census, error uploads, feature usage
+task \Microsoft\Windows\Feedback\Siuf\DmClient
+task \Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload
+task \Microsoft\Windows\Device Information\Device
+task \Microsoft\Windows\Device Information\Device User
+task \Microsoft\Windows\Windows Error Reporting\QueueReporting
+task \Microsoft\Windows\Flighting\FeatureConfig\BootstrapUsageDataReporting
+task \Microsoft\Windows\Flighting\FeatureConfig\UsageDataFlushing
+task \Microsoft\Windows\Flighting\FeatureConfig\UsageDataReceiver
+task \Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting
+task \Microsoft\Windows\Sustainability\SustainabilityTelemetry
+task \Microsoft\Windows\UsageAndQualityInsights\UsageAndQualityInsights-MaintenanceTask

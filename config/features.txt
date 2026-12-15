@@ -1,0 +1,32 @@
+# Optional Windows parts to remove or turn off at build time.
+#
+#   capability <name>   removed. Windows can download it again later.
+#   feature    <name>   turned off
+#   service    <name> <start type to set> <Windows default>
+#
+# "barepane enable" can bring back the ones marked (menu).
+
+capability App.StepsRecorder
+capability MathRecognizer
+capability Microsoft.Wallpapers.Extended
+# Legacy Windows Media Player (menu: legacy-wmp)
+capability Media.WindowsMediaPlayer
+# (menu: ise)
+capability Microsoft.Windows.PowerShell.ISE
+# (menu: wmic)
+capability WMIC
+# Sign in with your face. Put a # in front to keep it, e.g. for a laptop. (menu: hello-face)
+capability Hello.Face
+
+feature WorkFolders-Client
+
+# Offline maps
+service MapsBroker disabled auto
+# AI service for Copilot+ hardware
+service WSAIFabricSvc disabled auto
+service RetailDemo disabled manual
+
+# Left in on purpose:
+#   VBSCRIPT                   Windows' licensing script (slmgr) needs it
+#   Browser.InternetExplorer   IE mode in Edge, for old admin pages
+#   Microsoft.Windows.Wifi.*   Wi-Fi drivers, for laptops

@@ -1,0 +1,9 @@
+# Windows scripts need Windows line endings, whatever the local Git settings are.
+* text=auto
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.cmd text eol=crlf
+*.csv text eol=crlf
+*.txt text eol=crlf
+*.theme text eol=crlf
+*.xml text eol=crlf

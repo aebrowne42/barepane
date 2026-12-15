@@ -1,0 +1,70 @@
+# barepane app list - edit freely, then rebuild.
+#
+#   remove <name>   taken out of the image
+#   keep   <name>   left in
+#
+# Names come from your 26H2 ISO (build 26300.9457). If a future ISO has an app
+# that isn't listed here, the build leaves it in and prints a warning.
+
+# --- Xbox / gaming ---
+remove Microsoft.GamingApp
+remove Microsoft.Xbox.TCUI
+remove Microsoft.XboxGamingOverlay
+remove Microsoft.XboxIdentityProvider
+remove Microsoft.XboxSpeechToTextOverlay
+
+# --- Ads, news, Microsoft 365 promos, web search, widgets ---
+remove Microsoft.BingNews
+remove Microsoft.BingSearch
+remove Microsoft.BingWeather
+remove Microsoft.MicrosoftOfficeHub
+remove Microsoft.MicrosoftSolitaireCollection
+remove Microsoft.WindowsFeedbackHub
+remove Microsoft.GetHelp
+remove MicrosoftWindows.Client.WebExperience
+
+# --- Chat, mail, phone (Teams, Outlook and DevHome are stubs that download the real app) ---
+remove MSTeams
+remove Microsoft.OutlookForWindows
+remove Microsoft.YourPhone
+remove MicrosoftWindows.CrossDevice
+remove Microsoft.Windows.DevHome
+
+# --- Apps you can add back later ---
+remove Clipchamp.Clipchamp
+remove Microsoft.MicrosoftStickyNotes
+remove Microsoft.Paint
+remove Microsoft.PowerAutomateDesktop
+remove Microsoft.ScreenSketch
+remove Microsoft.Todos
+remove Microsoft.WindowsAlarms
+remove Microsoft.WindowsCamera
+remove Microsoft.WindowsSoundRecorder
+remove Microsoft.ZuneMusic
+remove MicrosoftCorporationII.QuickAssist
+
+# --- Store: opt-in. To bring it back, run:  bp enable store ---
+remove Microsoft.WindowsStore
+remove Microsoft.StorePurchaseApp
+
+# --- Base system ---
+# DesktopAppInstaller is winget. SecHealthUI is the Windows Security window.
+keep Microsoft.DesktopAppInstaller
+keep Microsoft.SecHealthUI
+remove Microsoft.WindowsTerminal
+remove Microsoft.WindowsNotepad
+remove Microsoft.WindowsCalculator
+keep Microsoft.ApplicationCompatibilityEnhancements
+# Without Photos, pictures open in Edge.
+remove Microsoft.Windows.Photos
+
+# --- Codecs: small, and awkward to get back without the Store ---
+keep Microsoft.AV1VideoExtension
+keep Microsoft.AVCEncoderVideoExtension
+keep Microsoft.HEIFImageExtension
+keep Microsoft.HEVCVideoExtension
+keep Microsoft.MPEG2VideoExtension
+keep Microsoft.RawImageExtension
+keep Microsoft.VP9VideoExtensions
+keep Microsoft.WebMediaExtensions
+keep Microsoft.WebpImageExtension
