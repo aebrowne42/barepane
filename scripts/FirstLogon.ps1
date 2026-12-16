@@ -33,5 +33,7 @@ Part 'Hibernation' {
     else { & powercfg.exe /hibernate off; if ($LASTEXITCODE) { throw "powercfg code $LASTEXITCODE" } }
 }
 Part 'barepane command' { Add-ToPath ([Microsoft.Win32.Registry]::LocalMachine) 'SYSTEM\CurrentControlSet' $root }   # already in the image
+Part 'Start menu entry' { Add-BarepaneShortcut $root }
+if (Test-Path "$root\desktop") { Part 'Custom desktop' { & "$PSScriptRoot\Desktop.ps1" On } }    # only in images built with -CustomDesktop
 Stop-Transcript | Out-Null
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue    # restarts itself with the new look

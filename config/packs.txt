@@ -1,0 +1,11 @@
+# Packs turn on several menu items at once: barepane enable linux
+#
+#   <pack name>: <menu items>
+#
+# "barepane list" shows the item names. Add your own packs here.
+
+basics: notepad calculator photos snipping
+linux:  terminal pwsh sudo wsl git neovim fastfetch long-paths
+admin:  rsat hyperv sandbox sysinternals
+gaming: steam xbox vcredist
+tweaks: update-delay end-task hidden-files classic-menu long-paths

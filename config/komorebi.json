@@ -1,0 +1,35 @@
+{
+  "app_specific_configuration_path": "C:/barepane/desktop/applications.json",
+  "window_hiding_behaviour": "Cloak",
+  "cross_monitor_move_behaviour": "Insert",
+  "mouse_follows_focus": false,
+  "default_workspace_padding": 4,
+  "default_container_padding": 4,
+  "border": true,
+  "border_implementation": "Windows",
+  "border_colours": {
+    "single": "#0078D4",
+    "stack": "#0078D4",
+    "monocle": "#0078D4",
+    "floating": "#0078D4",
+    "unfocused": "#3A3A3A"
+  },
+  "ignore_rules": [
+    { "kind": "Exe", "id": "barepane-desktop.exe", "matching_strategy": "Equals" }
+  ],
+  "monitors": [
+    {
+      "workspaces": [
+        { "name": "1", "layout": "BSP" },
+        { "name": "2", "layout": "BSP" },
+        { "name": "3", "layout": "BSP" },
+        { "name": "4", "layout": "BSP" },
+        { "name": "5", "layout": "BSP" },
+        { "name": "6", "layout": "BSP" },
+        { "name": "7", "layout": "BSP" },
+        { "name": "8", "layout": "BSP" },
+        { "name": "9", "layout": "BSP" }
+      ]
+    }
+  ]
+}

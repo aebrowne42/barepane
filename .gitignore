@@ -1,20 +1,81 @@
 # Never commit Windows images: Microsoft's license doesn't allow sharing them.
 *.iso
+*.img
 *.wim
 *.esd
 *.swm
+*.ffu
+
+# Virtual machines
 *.vhd
 *.vhdx
 *.avhdx
+*.vhds
+*.vmcx
+*.vmrs
+*.vmgs
 
 # Made by the scripts
-/work/
+/work*/
 /out/
 /vm/
 /logs/
+/downloads/
+/desktop/
+*.exe
+*.msi
+*.part
+# The filled-in answer file has your user name in it. The template is fine.
+autounattend.xml
+unattend.xml
+enabled.txt
+image.txt
 
 # Your own files
 /iso/*
 !/iso/README.txt
 /drivers/*
 !/drivers/README.txt
+/private/
+
+# Exports and shortcuts can have names and paths from your PC in them
+*.reg
+*.lnk
+*.url
+
+# Logs, dumps and archives
+*.log
+*.dmp
+*.etl
+*.evtx
+*.zip
+*.7z
+*.rar
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.crt
+*.ppk
+id_rsa*
+id_ecdsa*
+id_ed25519*
+*.rdp
+*.kdbx
+
+# Editors, tools and Windows leftovers
+.vscode/
+.idea/
+.claude/
+CLAUDE.local.md
+*.local.*
+*.bak
+*.tmp
+*~
+Thumbs.db
+desktop.ini

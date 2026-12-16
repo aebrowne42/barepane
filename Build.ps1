@@ -5,12 +5,15 @@
  -Target VM  (default) fully automatic. WIPES DISK 0, but shuts down on anything
              that isn't a Hyper-V VM.
  -Target PC  asks you which disk to use.
+ -CustomDesktop  adds the optional barepane desktop: tiling windows, a slim bar and a
+             launcher. For personal use only, because of komorebi's license.
 #>
 param(
     [ValidateSet('VM', 'PC')][string]$Target = 'VM',
     [string]$Iso,
     [ValidatePattern('^[A-Za-z0-9_-]{1,20}$')][string]$UserName = 'user',
-    [string]$Edition = 'Windows 11 Pro'
+    [string]$Edition = 'Windows 11 Pro',
+    [switch]$CustomDesktop
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -41,6 +44,12 @@ function Find-Oscdimg {
 }
 $oscdimg = Find-Oscdimg
 if (-not $oscdimg) { throw "oscdimg is missing. Install it, then run this again:`n  winget install --id Microsoft.OSCDIMG -e --source winget" }
+
+# First, so a failed download stops the build before the slow part.
+if ($CustomDesktop) {
+    Step 'Getting the custom desktop'
+    Save-DesktopFiles "$root\config\desktop.txt" "$root\downloads"
+}
 
 # --- Clear leftovers from an earlier run ---
 foreach ($h in 'WB_SOFTWARE', 'WB_SYSTEM', 'WB_USER') { if (Test-RegValue "HKLM\$h") { & reg.exe unload "HKLM\$h" | Out-Null } }
@@ -133,7 +142,9 @@ try {
     & icacls.exe "$mount\barepane" /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX' | Out-Null
     if ($LASTEXITCODE) { throw 'Could not set permissions on the barepane folder' }
     Copy-Item "$root\config", "$root\scripts", "$root\barepane.cmd", "$root\bp.cmd" "$mount\barepane" -Recurse -Force
-    Set-Content "$mount\barepane\image.txt" "Built $(Get-Date -Format 'yyyy-MM-dd HH:mm') from $(Split-Path $Iso -Leaf), target $Target"
+    Set-Content "$mount\barepane\image.txt" "Built $(Get-Date -Format 'yyyy-MM-dd HH:mm') from $(Split-Path $Iso -Leaf), target $Target$(if ($CustomDesktop) { ', custom desktop' })"
+    # FirstLogon.ps1 turns the desktop on when it finds this folder.
+    if ($CustomDesktop) { Copy-Item "$root\downloads" "$mount\barepane\desktop" -Recurse }
     Copy-Item "$root\config\barepane.theme" "$mount\Windows\Resources\Themes\barepane.theme" -Force
     Add-Type -AssemblyName System.Drawing
     $bmp = New-Object Drawing.Bitmap 1920, 1080
@@ -165,8 +176,8 @@ try {
     [IO.File]::WriteAllText("$tree\autounattend.xml", $xml, (New-Object Text.UTF8Encoding $false))
 
     Step 'Creating the ISO'
-    $name = if ($Target -eq 'VM') { 'barepane-VM-WIPES-DISK.iso' } else { 'barepane-PC.iso' }
-    $out = "$root\out\$name"
+    $name = if ($Target -eq 'VM') { 'barepane-VM-WIPES-DISK' } else { 'barepane-PC' }
+    $out = "$root\out\$name$(if ($CustomDesktop) { '-desktop' }).iso"
     # The VM version skips "Press any key to boot from CD". New-TestVM.ps1 boots the
     # disk first, so Setup doesn't start over after its first restart.
     $efi = if ($Target -eq 'VM') { 'efisys_noprompt.bin' } else { 'efisys.bin' }

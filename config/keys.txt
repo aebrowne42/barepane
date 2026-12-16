@@ -1,0 +1,58 @@
+# Hotkeys for the barepane desktop:  <keys> <action>
+# Alt+Shift+R loads this file again after you change it.
+#
+# Actions: launcher, tiling (on/off), reload, run <program>, or any komorebic command:
+# https://lgug2z.github.io/komorebi/cli/quickstart.html
+# Keys: alt ctrl shift win, then a letter, a number, f1-f24, space, enter, tab, escape,
+#       left right up down, minus plus comma period, home end pageup pagedown ...
+
+alt+space          launcher
+alt+enter          run powershell
+alt+shift+q        close
+
+# Move between windows (vim keys). Arrows are left alone: browsers use Alt+Left for Back.
+alt+h              focus left
+alt+j              focus down
+alt+k              focus up
+alt+l              focus right
+
+# Move the window
+alt+shift+h        move left
+alt+shift+j        move down
+alt+shift+k        move up
+alt+shift+l        move right
+alt+shift+enter    promote
+
+# Size and shape
+alt+minus          resize-axis horizontal decrease
+alt+plus           resize-axis horizontal increase
+alt+shift+minus    resize-axis vertical decrease
+alt+shift+plus     resize-axis vertical increase
+alt+shift+f        toggle-monocle
+alt+shift+space    toggle-float
+
+# Workspaces
+alt+1              focus-workspace 0
+alt+2              focus-workspace 1
+alt+3              focus-workspace 2
+alt+4              focus-workspace 3
+alt+5              focus-workspace 4
+alt+6              focus-workspace 5
+alt+7              focus-workspace 6
+alt+8              focus-workspace 7
+alt+9              focus-workspace 8
+
+# Send the window to a workspace and go there
+alt+shift+1        move-to-workspace 0
+alt+shift+2        move-to-workspace 1
+alt+shift+3        move-to-workspace 2
+alt+shift+4        move-to-workspace 3
+alt+shift+5        move-to-workspace 4
+alt+shift+6        move-to-workspace 5
+alt+shift+7        move-to-workspace 6
+alt+shift+8        move-to-workspace 7
+alt+shift+9        move-to-workspace 8
+
+alt+shift+r        reload
+alt+shift+p        toggle-pause
+alt+shift+e        tiling

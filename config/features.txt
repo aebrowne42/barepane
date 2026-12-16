@@ -13,8 +13,6 @@ capability Microsoft.Wallpapers.Extended
 capability Media.WindowsMediaPlayer
 # (menu: ise)
 capability Microsoft.Windows.PowerShell.ISE
-# (menu: wmic)
-capability WMIC
 # Sign in with your face. Put a # in front to keep it, e.g. for a laptop. (menu: hello-face)
 capability Hello.Face
 

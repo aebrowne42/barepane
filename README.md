@@ -63,6 +63,12 @@ end up at the desktop, signed in as `user` with a blank password.
 Running it again **deletes that VM and starts fresh**. To keep the old one, add
 `-Name another-name`.
 
+To try changes to the scripts or the menu in a running VM without building again:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Update-TestVM.ps1
+```
+
 > **`barepane-VM-WIPES-DISK.iso` erases the disk without asking.** It shuts down if it
 > isn't running in a Hyper-V VM, but still don't use it on a real PC.
 
@@ -110,19 +116,83 @@ Export-WindowsDriver -Online -Destination C:\barepane\drivers
 
 ## After installing
 
-Open PowerShell (it's on the taskbar). The command is `barepane`, or `bp` for short (`bp enable store`):
+Open **barepane** from the Start menu, or run `bp ui`. Tick what you want and click **Apply**.
+
+![The barepane window](docs/ui.png)
+
+Prefer typing? Open PowerShell (it's on the taskbar). The command is `barepane`, or `bp` for short:
 
 | Command | What it does |
 |---|---|
-| `barepane list` | Shows what you can turn on |
-| `barepane enable store hyperv` | Turns things on |
-| `barepane disable store` | Turns them off again |
-| `barepane check` | Reports on apps, settings and telemetry |
-| `barepane cleanup` | Removes apps that came back, for example after a feature update |
-| `barepane trim` | Deletes replaced Windows Update files |
+| `bp ui` | Opens the window |
+| `bp list` | Shows what you can turn on, and what is on |
+| `bp enable store hyperv` | Turns things on |
+| `bp enable linux` | Turns on a pack (see below) |
+| `bp disable store` | Turns things off again |
+| `bp check` | Reports on apps, settings and telemetry |
+| `bp cleanup` | Removes apps that came back, for example after a feature update |
+| `bp trim` | Deletes replaced Windows Update files |
 
-The list includes the Store, Terminal, Calculator, Photos, Snipping Tool, Paint, OneDrive, Xbox, Hyper-V, Sandbox,
-WSL, Remote Desktop, RSAT, GlazeWM and more.
+### Packs
+
+Nothing here is on until you ask for it. A pack turns on several things at once:
+
+| Pack | What's in it |
+|---|---|
+| `basics` | Notepad with tabs, Calculator, Photos, Snipping Tool |
+| `linux` | Terminal, PowerShell 7, sudo, WSL, Git, Neovim, fastfetch, long file paths |
+| `admin` | RSAT, Hyper-V, Windows Sandbox, Sysinternals |
+| `gaming` | Steam, Xbox app, Visual C++ runtime |
+| `tweaks` | Delayed updates, End task on the taskbar, hidden files, full right-click menu, long file paths |
+
+Change them or add your own in `config\packs.txt`.
+
+- **`sudo`** runs in the same window, like on Linux. Microsoft's default opens a new window, which is
+  [a bit safer](https://learn.microsoft.com/windows/advanced-settings/sudo/): `sudo config --enable forceNewWindow`.
+- **`update-delay`** also delays security fixes by 4 days. That gives Microsoft time to pull a bad update.
+
+## The custom desktop (optional)
+
+Tiling windows, a slim black bar and a keyboard launcher, in the spirit of i3. It's off
+unless you ask for it. **It hasn't been tested on a full install yet, so try it in a VM.**
+
+![The bar](docs/desktop-bar.png)
+
+![The launcher](docs/desktop-launcher.png)
+
+Build it in:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Build.ps1 -CustomDesktop
+powershell -ExecutionPolicy Bypass -File .\New-TestVM.ps1 -Iso C:\barepane\out\barepane-VM-WIPES-DISK-desktop.iso
+```
+
+It works with `-Target PC` too. Or turn it on and off later: `bp enable desktop` and `bp disable desktop`.
+
+| Keys | What they do |
+|---|---|
+| Alt+Space | Launcher: apps, commands, lock, restart |
+| Alt+Enter | PowerShell |
+| Alt+H J K L | Move between windows |
+| Alt+Shift+H J K L | Move the window |
+| Alt+1 to 9 | Go to a workspace |
+| Alt+Shift+1 to 9 | Send the window to a workspace |
+| Alt+- and Alt+= | Narrower, wider |
+| Alt+Shift+F | One window at a time |
+| Alt+Shift+Space | Float the window |
+| Alt+Shift+Q | Close the window |
+| Alt+Shift+R | Load your settings again |
+| Alt+Shift+E | Tiling off or on |
+
+Your settings are in `%USERPROFILE%\.config\barepane`: `keys.txt` for the hotkeys and
+`komorebi.json` for gaps, colors and layouts.
+
+- **The normal desktop is still there.** The taskbar hides itself: touch the bottom of the screen to see it.
+- **Windows running as administrator aren't tiled,** including the barepane window. They float on top.
+- **What it's made of:** [komorebi](https://github.com/LGUG2Z/komorebi) does the tiling. The bar, launcher and
+  hotkeys are one small program, `scripts\Desktop.cs`, compiled on your PC with the compiler built into Windows.
+- **Personal use only.** [komorebi's license](https://github.com/LGUG2Z/komorebi/blob/master/LICENSE.md) doesn't
+  allow using it at work without paying for it.
 
 ## Change what's in it
 
@@ -131,10 +201,12 @@ Edit these before building:
 | File | What it controls |
 |---|---|
 | `config\apps.txt` | Apps to remove or keep |
+| `config\packs.txt` | Packs for `bp enable` |
 | `config\features.txt` | Optional Windows parts and services |
 | `config\telemetry.txt` | Telemetry services and tasks |
 | `config\registry.csv` | Privacy and ad settings, with a reason for each |
 | `config\look.csv` | Dark mode, taskbar, Start menu, lock screen |
+| `config\keys.txt`, `config\komorebi.json` | Starting settings for the custom desktop |
 
 ## Good to know
 
@@ -165,6 +237,7 @@ powershell -ExecutionPolicy Bypass -File C:\barepane\scripts\Telemetry.ps1 -Undo
 - **The build stops:** read the newest file in `logs`. Running `Build.ps1` again cleans
   up after a failed run.
 - **The first sign-in looks wrong:** check `C:\barepane\logs` inside the new Windows.
+- **The custom desktop misbehaves:** run `bp disable desktop`. Its log is `%LOCALAPPDATA%\barepane\desktop.log`.
 
 ## Legal
 

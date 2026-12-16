@@ -1,6 +1,8 @@
 <#
+   barepane ui                      the menu in a window
    barepane list                    what you can turn on, and what is on
    barepane enable  store hyperv    turn things on
+   barepane enable  linux           packs turn on several things at once
    barepane disable store           turn them off again
    barepane check                   report on apps, settings and telemetry
    barepane cleanup                 remove apps that came back, reapply settings
@@ -13,72 +15,28 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 Import-Module "$PSScriptRoot\Barepane.psm1" -Force
 
-# Kind: store/winget = package IDs, feature/capability = Windows parts, custom = On/Off/Test.
-# Apps: appx names, so "barepane cleanup" knows you want to keep them.
-function Item($Name, $What, $Kind, $Id, $Apps, $On, $Off, $Test) {
-    [pscustomobject]@{ Name = $Name; What = $What; Kind = $Kind; Id = @($Id); Apps = @($Apps | Where-Object { $_ }); On = $On; Off = $Off; Test = $Test }
-}
-$items = @(
-    Item store 'Microsoft Store' custom $null @('Microsoft.WindowsStore', 'Microsoft.StorePurchaseApp') `
-        { & wsreset.exe -i; Write-Host 'Waiting for the Store to install (up to 5 minutes)...'
-          $end = (Get-Date).AddMinutes(5); while (-not (Get-AppxPackage Microsoft.WindowsStore)) { if ((Get-Date) -gt $end) { throw 'the Store did not appear' }; Start-Sleep 5 } } `
-        { Get-AppxPackage -AllUsers | Where-Object { $_.Name -in 'Microsoft.WindowsStore', 'Microsoft.StorePurchaseApp' } | Remove-AppxPackage -AllUsers } `
-        { [bool](Get-AppxPackage Microsoft.WindowsStore) }
-    Item terminal     'Windows Terminal'              winget Microsoft.WindowsTerminal Microsoft.WindowsTerminal
-    Item notepad      'Notepad with tabs (the classic one is always there)' store 9MSMLRH6LZF3 Microsoft.WindowsNotepad
-    Item calculator   'Calculator'                    store 9WZDNCRFHVN5 Microsoft.WindowsCalculator
-    Item photos       'Photos'                        store 9WZDNCRFJBH4 Microsoft.Windows.Photos
-    Item snipping     'Snipping Tool (Win+Shift+S; can record the screen)' store 9MZ95KL8MR0L Microsoft.ScreenSketch
-    Item paint        'Paint'                         store 9PCFS5B6T72H Microsoft.Paint
-    Item camera       'Camera'                        store 9WZDNCRFJBBG Microsoft.WindowsCamera
-    Item clock        'Clock, alarms and timers'      store 9WZDNCRFJ3PR Microsoft.WindowsAlarms
-    Item stickynotes  'Sticky Notes'                  store 9NBLGGH4QGHW Microsoft.MicrosoftStickyNotes
-    Item recorder     'Sound Recorder'                store 9WZDNCRFHWKN Microsoft.WindowsSoundRecorder
-    Item mediaplayer  'Media Player'                  store 9WZDNCRFJ3PT Microsoft.ZuneMusic
-    Item phonelink    'Phone Link'                    store 9NMPJ99VJBWV Microsoft.YourPhone
-    Item quickassist  'Quick Assist remote help'      store 9P7BP5VNWKX5 MicrosoftCorporationII.QuickAssist
-    Item xbox         'Xbox app'                      store 9MV0B5HZVK9Z @('Microsoft.GamingApp', 'Microsoft.XboxIdentityProvider', 'Microsoft.Xbox.TCUI')
-    Item onedrive     'OneDrive'                      winget Microsoft.OneDrive
-    Item glazewm      'GlazeWM + Zebar: tiling windows and a slim bar, like i3' winget @('glzr-io.glazewm', 'glzr-io.zebar')
-    Item startallback 'StartAllBack: classic taskbar (paid)' winget StartIsBack.StartAllBack
-    Item explorerpatcher 'ExplorerPatcher: Windows 10 taskbar' winget valinet.ExplorerPatcher
-    Item windhawk     'Windhawk: small Windows mods'  winget RamenSoftware.Windhawk
-    Item hyperv       'Hyper-V'                       feature Microsoft-Hyper-V-All
-    Item sandbox      'Windows Sandbox'               feature Containers-DisposableClientVM
-    Item netfx3       '.NET Framework 3.5'            feature NetFx3
-    Item wsl          'Windows Subsystem for Linux'   custom $null $null `
-        { & wsl.exe --install --no-distribution; if ($LASTEXITCODE) { throw "wsl code $LASTEXITCODE" } } `
-        { & wsl.exe --uninstall; if ($LASTEXITCODE) { throw "wsl code $LASTEXITCODE" } } `
-        { Test-Path "$env:ProgramFiles\WSL\wsl.exe" }
-    Item rdp          'Remote Desktop into this PC'   custom $null $null `
-        { Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0; Enable-NetFirewallRule -Group '@FirewallAPI.dll,-28752'
-          Write-Host 'Your account needs a password before you can connect.' } `
-        { Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 1; Disable-NetFirewallRule -Group '@FirewallAPI.dll,-28752' } `
-        { (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server').fDenyTSConnections -eq 0 }
-    Item hibernate    'Hibernation and Fast Startup'  custom $null $null `
-        { & powercfg.exe /hibernate on; if ($LASTEXITCODE) { throw "powercfg code $LASTEXITCODE" } } `
-        { & powercfg.exe /hibernate off; if ($LASTEXITCODE) { throw "powercfg code $LASTEXITCODE" } } `
-        { (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Power').HibernateEnabled -eq 1 }
-    Item ssh-server   'OpenSSH server (start it with: Start-Service sshd)' capability 'OpenSSH.Server~*'
-    Item rsat         'Remote server admin tools (all)' capability 'Rsat.*'
-    Item ise          'PowerShell ISE'                capability 'Microsoft.Windows.PowerShell.ISE~*'
-    Item wmic         'WMIC'                          capability 'WMIC~*'
-    Item legacy-wmp   'Legacy Windows Media Player'   capability 'Media.WindowsMediaPlayer~*'
-    Item hello-face   'Windows Hello face sign-in'    capability 'Hello.Face*'
-)
+. "$PSScriptRoot\Menu.ps1"    # $items
+$packs = Read-PackList "$root\config\packs.txt" $items.Name
 
-if ($Action -notin 'list', 'enable', 'disable', 'check', 'cleanup', 'apps', 'trim') {
-    Get-Content $PSCommandPath -TotalCount 9 | Select-Object -Skip 1; return
+if ($Action -notin 'ui', 'list', 'state', 'enable', 'disable', 'check', 'cleanup', 'apps', 'trim') {
+    Get-Content $PSCommandPath -TotalCount 11 | Select-Object -Skip 1; return
 }
 $picked = @()
 if ($Action -in 'enable', 'disable') {
     if (-not $Names) { Write-Host "Say what to $Action. 'barepane list' shows the names."; exit 1 }
-    foreach ($n in $Names) {
+    $all = foreach ($n in $Names) {
+        if (-not $packs.Contains($n)) { $n; continue }
+        # Turning a pack off could remove things you use for other reasons, so name them yourself.
+        if ($Action -eq 'disable') { Write-Host "$n is a pack. Name the things to turn off: $($packs[$n] -join ' ')"; exit 1 }
+        $packs[$n]
+    }
+    foreach ($n in $all | Select-Object -Unique) {
         $i = $items | Where-Object { $_.Name -eq $n }
         if (-not $i) { Write-Host "There's no '$n'. 'barepane list' shows the names."; exit 1 }
         $picked += $i
     }
 }
+if ($Action -eq 'ui') { & "$PSScriptRoot\Ui.ps1"; return }
 if ($Action -eq 'apps') { & "$PSScriptRoot\List-Apps.ps1"; return }
 
 # Everything else needs admin: reopen elevated if we aren't.
@@ -95,6 +53,7 @@ function Invoke-Winget([string[]]$Arguments) {
 }
 function Set-Item2($i, [bool]$On) {
     switch ($i.Kind) {
+        'reg' { Set-RegItem $i.Id $On }
         'custom' { if ($On) { & $i.On } else { & $i.Off } }
         { $_ -in 'store', 'winget' } {
             $source = if ($i.Kind -eq 'store') { 'msstore' } else { 'winget' }
@@ -120,27 +79,40 @@ function Set-Item2($i, [bool]$On) {
     }
 }
 
+# Names of the menu items that are on.
+function Get-ItemsOn {
+    $caps = @(Get-WindowsCapability -Online | Where-Object { $_.State -eq 'Installed' } | Select-Object -ExpandProperty Name)
+    $feat = @(Get-WindowsOptionalFeature -Online | Where-Object { $_.State -eq 'Enabled' } | Select-Object -ExpandProperty FeatureName)
+    $appx = @(Get-AppxPackage | Select-Object -ExpandProperty Name)
+    $inst = & winget.exe list --source winget --accept-source-agreements --disable-interactivity | Out-String
+    foreach ($i in $items) {
+        $on = switch ($i.Kind) {
+            'custom' { [bool](& $i.Test) }
+            'reg' { Test-RegItem $i.Id }
+            'store' { $appx -contains $i.Apps[0] }
+            'winget' { $inst -match "(?i)\s$([regex]::Escape($i.Id[0]))\s" }
+            'feature' { $feat -contains $i.Id[0] }
+            'capability' { [bool]($caps -like $i.Id[0]) }
+        }
+        if ($on) { $i.Name }
+    }
+}
+
 switch ($Action) {
     'check' { & "$PSScriptRoot\Cleanup.ps1" -Check }
     'cleanup' { & "$PSScriptRoot\Cleanup.ps1" }
     'trim' { & dism.exe /Online /Cleanup-Image /StartComponentCleanup }
+    'state' { Get-ItemsOn | ForEach-Object { "on $_" }; 'state done' }    # for the window
     'list' {
         Write-Host 'Checking what is on...'
-        $caps = @(Get-WindowsCapability -Online | Where-Object { $_.State -eq 'Installed' } | Select-Object -ExpandProperty Name)
-        $feat = @(Get-WindowsOptionalFeature -Online | Where-Object { $_.State -eq 'Enabled' } | Select-Object -ExpandProperty FeatureName)
-        $appx = @(Get-AppxPackage | Select-Object -ExpandProperty Name)
-        $inst = & winget.exe list --source winget --accept-source-agreements --disable-interactivity | Out-String
-        $items | ForEach-Object {
-            $i = $_
-            $on = switch ($i.Kind) {
-                'custom' { [bool](& $i.Test) }
-                'store' { $appx -contains $i.Apps[0] }
-                'winget' { $inst -match "(?i)\s$([regex]::Escape($i.Id[0]))\s" }
-                'feature' { $feat -contains $i.Id[0] }
-                'capability' { [bool]($caps -like $i.Id[0]) }
-            }
-            [pscustomobject]@{ On = if ($on) { '*' } else { '' }; Name = $i.Name; What = $i.What }
-        } | Format-Table -AutoSize
+        $on = @(Get-ItemsOn)
+        foreach ($g in $items | Group-Object Group) {
+            Write-Host "`n$($g.Name)" -ForegroundColor Cyan
+            foreach ($i in $g.Group) { Write-Host (' {0} {1,-16} {2}' -f $(if ($on -contains $i.Name) { '*' } else { ' ' }), $i.Name, $i.What) }
+        }
+        Write-Host "`nPacks" -ForegroundColor Cyan
+        foreach ($p in $packs.Keys) { Write-Host ('   {0,-16} {1}' -f $p, ($packs[$p] -join ', ')) }
+        Write-Host "`n* = on"
     }
     default {
         $bad = 0

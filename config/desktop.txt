@@ -1,0 +1,9 @@
+# Downloads for the optional desktop (Build.ps1 -CustomDesktop, or bp enable desktop).
+# The SHA-256 has to match, so a changed file stops the install.
+#
+#   <file name> <sha256> <address>
+#
+# komorebi: free for personal use only, see https://github.com/LGUG2Z/komorebi/blob/master/LICENSE.md
+komorebi.msi bb91b972089dcfadd603656ad5535dc413071b9a17573b0624e62ac51dafd9d3 https://github.com/LGUG2Z/komorebi/releases/download/v0.1.41/komorebi-0.1.41-x86_64.msi
+# How to tile particular apps (MIT license).
+applications.json 651d7d418bc4776d15d010811c9912760486d97c0185912b32db1a1fe3a5c62a https://raw.githubusercontent.com/LGUG2Z/komorebi-application-specific-configuration/eeade178136050c3c7b5447e3644995e00446867/applications.json

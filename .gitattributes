@@ -7,3 +7,5 @@
 *.txt text eol=crlf
 *.theme text eol=crlf
 *.xml text eol=crlf
+*.cs text eol=crlf
+*.json text eol=crlf
